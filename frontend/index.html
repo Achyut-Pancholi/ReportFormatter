@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Formatter — Rule-Based .docx Generator</title>
+  <meta name="description" content="Generate perfectly formatted Word documents from structured form inputs. No AI — pure rule-based formatting with python-docx." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ── Header ── -->
+  <header class="app-header">
+    <div class="logo-chip">⚙️ Rule-Based · No AI · python-docx</div>
+    <h1>Document Formatter</h1>
+    <p>Fill the form below, apply your formatting rules, and download a production-ready <strong>.docx</strong> file instantly.</p>
+  </header>
+
+  <!-- ── Step progress bar ── -->
+  <div class="progress-bar-wrap" id="progressBar">
+    <div class="progress-step active" data-step="1" onclick="goToStep(1)">
+      <div class="step-dot">1</div>
+      <span class="step-label">Page</span>
+    </div>
+    <div class="progress-step" data-step="2" onclick="goToStep(2)">
+      <div class="step-dot">2</div>
+      <span class="step-label">Format</span>
+    </div>
+    <div class="progress-step" data-step="3" onclick="goToStep(3)">
+      <div class="step-dot">3</div>
+      <span class="step-label">Chapters</span>
+    </div>
+    <div class="progress-step" data-step="4" onclick="goToStep(4)">
+      <div class="step-dot">4</div>
+      <span class="step-label">Headings</span>
+    </div>
+    <div class="progress-step" data-step="5" onclick="goToStep(5)">
+      <div class="step-dot">5</div>
+      <span class="step-label">Tables</span>
+    </div>
+    <div class="progress-step" data-step="6" onclick="goToStep(6)">
+      <div class="step-dot">6</div>
+      <span class="step-label">Header/Footer</span>
+    </div>
+    <div class="progress-step" data-step="7" onclick="goToStep(7)">
+      <div class="step-dot">7</div>
+      <span class="step-label">Numbering</span>
+    </div>
+    <div class="progress-step" data-step="8" onclick="goToStep(8)">
+      <div class="step-dot">8</div>
+      <span class="step-label">Structure</span>
+    </div>
+    <div class="progress-step" data-step="9" onclick="goToStep(9)">
+      <div class="step-dot">9</div>
+      <span class="step-label">Content</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       STEP 1 — Page Setup
+  ══════════════════════════════════ -->
+  <div class="form-section active" id="step-1">
+    <div class="section-header">
+      <div class="section-icon icon-page">📄</div>
+      <div>
+        <h2>Page Setup</h2>
+        <p>Define page margins (in inches)</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="leftMargin">Left Margin (inches)</label>
+        <input type="number" id="leftMargin" value="1.25" step="0.05" min="0.25" max="3" />
+      </div>
+      <div class="field">
+        <label for="rightMargin">Right Margin (inches)</label>
+        <input type="number" id="rightMargin" value="0.75" step="0.05" min="0.25" max="3" />
+      </div>
+      <div class="field">
+        <label for="topMargin">Top Margin (inches)</label>
+        <input type="number" id="topMargin" value="1.0" step="0.05" min="0.25" max="3" />
+      </div>
+      <div class="field">
+        <label for="bottomMargin">Bottom Margin (inches)</label>
+        <input type="number" id="bottomMargin" value="1.5" step="0.05" min="0.25" max="3" />
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="resetDefaults()">↺ Reset Defaults</button>
+      <button class="btn btn-primary" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       STEP 2 — General Formatting
+  ══════════════════════════════════ -->
+  <div class="form-section" id="step-2">
+    <div class="section-header">
+      <div class="section-icon icon-format">🎨</div>
+      <div>
+        <h2>General Formatting</h2>
+        <p>Global font and spacing rules applied to all body text</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="fontFamily">Font Family</label>
+        <select id="fontFamily">
+          <option value="Times New Roman" selected>Times New Roman</option>
+          <option value="Arial">Arial</option>
+          <option value="Calibri">Calibri</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Garamond">Garamond</option>
+          <option value="Cambria">Cambria</option>
+          <option value="Palatino Linotype">Palatino Linotype</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fontSize">Font Size (pt)</label>
+        <input type="number" id="fontSize" value="12" step="0.5" min="8" max="24" />
+      </div>
+      <div class="field">
+        <label for="lineSpacing">Line Spacing (multiple)</label>
+        <select id="lineSpacing">
+          <option value="1.0">Single (1.0)</option>
+          <option value="1.15">1.15</option>
+          <option value="1.5" selected>1.5</option>
+          <option value="2.0">Double (2.0)</option>
+          <option value="2.5">2.5</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="paragraphSpacingAfter">Paragraph Spacing After (pt)</label>
+        <input type="number" id="paragraphSpacingAfter" value="9" step="1" min="0" max="72" />
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="prevStep()">← Back</button>
+      <button class="btn btn-primary" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       STEP 3 — Chapter Formatting
+  ══════════════════════════════════ -->
+  <div class="form-section" id="step-3">
+    <div class="section-header">
+      <div class="section-icon icon-chapter">📖</div>
+      <div>
+        <h2>Title &amp; Chapter Formatting</h2>
+        <p>Control how chapter numbers and titles appear</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="chapterNumberFormat">Chapter Number Format</label>
+        <input type="text" id="chapterNumberFormat" value="Chapter - X"
+               placeholder="Chapter - X  (use X as the number placeholder)" />
+        <span class="hint">Use X as the chapter number placeholder</span>
+      </div>
+      <div class="field">
+        <label for="chapterNumberFontSize">Chapter Number Font Size (pt)</label>
+        <input type="number" id="chapterNumberFontSize" value="12" step="0.5" min="8" max="24" />
+      </div>
+      <div class="field">
+        <label for="chapterTitleFontSize">Chapter Title Font Size (pt)</label>
+        <input type="number" id="chapterTitleFontSize" value="14" step="0.5" min="8" max="30" />
+      </div>
+      <div class="field" style="align-self:end;">
+        <label>Options</label>
+        <label class="toggle-group">
+          <span class="toggle-label">All Caps Chapter Title</span>
+          <label class="toggle">
+            <input type="checkbox" id="chapterTitleAllCaps" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="prevStep()">← Back</button>
+      <button class="btn btn-primary" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       STEP 4 — Heading Levels
+  ══════════════════════════════════ -->
+  <div class="form-section" id="step-4">
+    <div class="section-header">
+      <div class="section-icon icon-heading">🔤</div>
+      <div>
+        <h2>Heading Levels</h2>
+        <p>Font sizes for section (1.1) and subsection (1.1.1) headings</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="sectionFontSize">Section Heading Font Size (pt) — e.g. 1.1</label>
+        <input type="number" id="sectionFontSize" value="13" step="0.5" min="8" max="24" />
+      </div>
+      <div class="field">
+        <label for="subsectionFontSize">Subsection Heading Font Size (pt) — e.g. 1.1.1</label>
+        <input type="number" id="subsectionFontSize" value="12" step="0.5" min="8" max="24" />
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="prevStep()">← Back</button>
+      <button class="btn btn-primary" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       STEP 5 — Tables & Figures
+  ══════════════════════════════════ -->
+  <div class="form-section" id="step-5">
+    <div class="section-header">
+      <div class="section-icon icon-table">📊</div>
+      <div>
+        <h2>Tables &amp; Figures</h2>
+        <p>Control numbering and caption placement</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Table Numbering</label>
+        <label class="toggle-group">
+          <span class="toggle-label">Enable Table Numbering (Table X.Y)</span>
+          <label class="toggle">
+            <input type="checkbox" id="enableTableNumbering" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+      </div>
+      <div class="field">
+        <label>Figure Numbering</label>
+        <label class="toggle-group">
+          <span class="toggle-label">Enable Figure Numbering (Figure X.Y)</span>
+          <label class="toggle">
+            <input type="checkbox" id="enableFigureNumbering" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+      </div>
+      <div class="field">
+        <label for="captionPosition">Caption Position</label>
+        <select id="captionPosition">
+          <option value="top">Top</option>
+          <option value="bottom" selected>Bottom</option>
+        </select>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="prevStep()">← Back</button>
+      <button class="btn btn-primary" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       STEP 6 — Header & Footer
+  ══════════════════════════════════ -->
+  <div class="form-section" id="step-6">
+    <div class="section-header">
+      <div class="section-icon icon-hf">📋</div>
+      <div>
+        <h2>Header &amp; Footer</h2>
+        <p>Set header text and choose footer style</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="headerText">Header Text (appears top-right)</label>
+        <input type="text" id="headerText" placeholder="e.g. Internship Report — SPSU" />
+      </div>
+      <div class="field">
+        <label for="footerType">Footer Type</label>
+        <select id="footerType" onchange="toggleFooterCustom()">
+          <option value="none">None</option>
+          <option value="custom">Custom Text</option>
+          <option value="page_number" selected>Page Number</option>
+        </select>
+      </div>
+      <div class="field" id="footerCustomField" style="display:none;">
+        <label for="footerCustomText">Custom Footer Text</label>
+        <input type="text" id="footerCustomText" placeholder="e.g. Confidential — Do Not Distribute" />
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="prevStep()">← Back</button>
+      <button class="btn btn-primary" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       STEP 7 — Page Numbering
+  ══════════════════════════════════ -->
+  <div class="form-section" id="step-7">
+    <div class="section-header">
+      <div class="section-icon icon-page2">🔢</div>
+      <div>
+        <h2>Page Numbering</h2>
+        <p>Roman numerals for prelims, Arabic for body</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="numberingStartFrom">Numbering Starts From</label>
+        <select id="numberingStartFrom">
+          <option value="abstract" selected>Abstract</option>
+          <option value="introduction">Introduction (Chapter 1)</option>
+          <option value="cover">Cover Page</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="romanStyle">Preliminary Pages Style</label>
+        <select id="romanStyle">
+          <option value="roman" selected>Roman numerals (i, ii, iii…)</option>
+          <option value="alpha">Alphabetic (a, b, c…)</option>
+          <option value="none">None</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="arabicStyle">Body Pages Style</label>
+        <select id="arabicStyle">
+          <option value="arabic" selected>Numeric (1, 2, 3…)</option>
+          <option value="roman_upper">Roman Upper (I, II, III…)</option>
+        </select>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="prevStep()">← Back</button>
+      <button class="btn btn-primary" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       STEP 8 — Document Structure
+  ══════════════════════════════════ -->
+  <div class="form-section" id="step-8">
+    <div class="section-header">
+      <div class="section-icon icon-struct">🗂️</div>
+      <div>
+        <h2>Document Structure</h2>
+        <p>Choose which sections to include in the document</p>
+      </div>
+    </div>
+    <div class="checkbox-grid">
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-declaration" checked />
+        <span>Declaration</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-certificate" checked />
+        <span>Certificate</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-acknowledgement" checked />
+        <span>Acknowledgement</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-abstract" checked />
+        <span>Abstract</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-tableOfContents" checked />
+        <span>Table of Contents</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-listOfTables" />
+        <span>List of Tables</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-listOfFigures" />
+        <span>List of Figures</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-listOfAbbreviations" />
+        <span>List of Abbreviations</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-chapters" checked />
+        <span>Chapters</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-references" checked />
+        <span>References</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-appendix" />
+        <span>Appendix</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="struct-annexure" />
+        <span>Annexure</span>
+      </label>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="prevStep()">← Back</button>
+      <button class="btn btn-primary" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       STEP 9 — Content Input
+  ══════════════════════════════════ -->
+  <div class="form-section" id="step-9">
+    <div class="section-header">
+      <div class="section-icon icon-content">✍️</div>
+      <div>
+        <h2>Content Input</h2>
+        <p>Enter the document's actual text content</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="docTitle">Document Title</label>
+        <input type="text" id="docTitle" placeholder="e.g. Internship Report on Machine Learning" />
+      </div>
+      <div class="field">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="e.g. Rahul Sharma" />
+      </div>
+      <div class="field">
+        <label for="enrollmentNumber">Enrollment Number</label>
+        <input type="text" id="enrollmentNumber" placeholder="e.g. 22ITSB001" />
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px;">
+      <label for="bodyText">Body Text</label>
+      <textarea id="bodyText" rows="14" placeholder="Use these markers to structure your content:
+# Chapter Title        → starts a new chapter (e.g. # Introduction)
+## Section Heading     → section 1.1 (e.g. ## Background)
+### Subsection Heading → subsection 1.1.1 (e.g. ### Motivation)
+
+Plain paragraphs (no marker) → formatted as body text.
+Separate blocks with a blank line.
+
+Example:
+# Introduction
+This chapter introduces the project.
+
+## Background
+The background of the project is described here.
+
+### Motivation
+The motivation for this work is explained below.
+
+# Literature Review
+This chapter reviews related work."></textarea>
+      <span class="hint">Use # for chapters, ## for sections, ### for subsections. Separate blocks with a blank line.</span>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="prevStep()">← Back</button>
+      <button class="btn btn-primary" onclick="goToGenerate()">Review &amp; Generate →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       Generate Panel
+  ══════════════════════════════════ -->
+  <div class="generate-panel" id="generatePanel">
+    <h3>📄 Ready to Generate</h3>
+    <p>Review your settings below, then click Generate to create your .docx file.</p>
+
+    <div class="summary-grid" id="summaryGrid"></div>
+
+    <div class="generate-actions">
+      <button class="btn btn-ghost" onclick="backToForm()">← Edit Settings</button>
+      <button class="btn btn-accent" id="generateBtn" onclick="generateDocument()">
+        ⚡ Generate Document
+      </button>
+    </div>
+
+    <div class="status-bar loading" id="statusLoading">
+      <div class="spinner"></div>
+      <span>Creating your formatted document… this may take a moment.</span>
+    </div>
+    <div class="status-bar success" id="statusSuccess">
+      <span>✅</span>
+      <span>Document generated! Click the button to download.</span>
+      <a id="downloadLink" class="btn btn-success" style="margin-left:auto;" download="formatted_document.docx">
+        ⬇️ Download .docx
+      </a>
+    </div>
+    <p id="downloadHint" style="display:none; margin-top:10px; font-size:12px; color:#7a8aaa; text-align:center;">
+      📁 File saves to your browser's <strong style="color:#a0b0cc;">Downloads folder</strong> — open it from there with Microsoft Word.
+    </p>
+    <div class="status-bar error" id="statusError">
+      <span>❌</span>
+      <span id="errorMsg">An error occurred. Please check the backend is running.</span>
+    </div>
+  </div>
+
+</div><!-- /page-wrapper -->
+
+<script src="app.js"></script>
+</body>
+</html>
